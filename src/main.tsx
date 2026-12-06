@@ -7,7 +7,7 @@ import '@fontsource/barlow/latin-700.css'
 import '@fontsource/barlow-condensed/latin-600.css'
 import '@fontsource/barlow-condensed/latin-700.css'
 import './styles/app.css'
-import App from './App.tsx'
+import App from './app/AppShell.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

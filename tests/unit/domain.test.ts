@@ -121,6 +121,7 @@ describe('CSV', () => {
     expect(csv).toContain('\r\nBen;1;1;50;83;0;0')
     expect(statsFileName('U13')).toBe('Statistik U13.csv')
     expect(statsFileName('')).toBe('Statistik alle Mannschaften.csv')
+    expect(statsFileName('U13', '2026/27')).toBe('Statistik U13 2026-27.csv')
   })
 })
 

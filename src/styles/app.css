@@ -1052,3 +1052,58 @@ th:first-child {
     font-size: 14px;
   }
 }
+
+/* ---------- Neu gegenüber dem Prototyp ---------- */
+.inst {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.inst > div:first-child {
+  display: grid;
+  gap: 2px;
+  max-width: 60ch;
+}
+.inst .row {
+  margin: 0;
+}
+.klist.arch li {
+  grid-template-columns: 64px 1fr auto;
+  min-height: 44px;
+}
+.klist.arch li > span:first-child {
+  text-align: center;
+}
+.upd {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 14px;
+  background: #0b0e0c;
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+.upd span {
+  margin-right: 4px;
+  font-weight: 600;
+}
+.upd .btn {
+  background: transparent;
+  color: #fff;
+  border-color: #39413b;
+}
+.upd .btn.pri {
+  background: #fff;
+  color: #0b0e0c;
+  border-color: #fff;
+}

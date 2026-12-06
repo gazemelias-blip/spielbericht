@@ -37,4 +37,6 @@ export function statsCSV(d: SeasonData, label: Label = identity): string {
 /** Dateiname ohne Sonderzeichen. */
 export const safeFileName = (s: string): string => s.replace(/[^\p{L}\p{N} ._-]/gu, '')
 
-export const statsFileName = (team: string): string => safeFileName(`Statistik ${team || 'alle Mannschaften'}.csv`)
+/** Wie im Prototyp; neu: optional die Saison ("2026/27" → "2026-27"). */
+export const statsFileName = (team: string, season = ''): string =>
+  safeFileName(`Statistik ${team || 'alle Mannschaften'}${season ? ' ' + season.replace('/', '-') : ''}.csv`)
