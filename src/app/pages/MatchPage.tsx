@@ -1,22 +1,29 @@
 /** Spiel bearbeiten: Spieldaten, Abschnitt-Leiste, Abschnitt oder Übersicht (edHTML im Prototyp). */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { Navigate, useLocation, useParams } from 'react-router'
 import { isEmpty, perOf, score, teamName } from '../../domain/match'
 import type { Match } from '../../domain/types'
 import { fmtDate } from '../../domain/util'
 import { ChangeField, TextField } from '../../components/Fields'
 import { setMeta, setStructure } from '../../db/actions'
+import { db, isDeleted } from '../../db/db'
 import type { MetaKey } from '../../db/actions'
 import { useApp } from '../context'
 import { PeriodView } from '../match/PeriodView'
 import { SummaryView } from '../match/SummaryView'
 
 export function MatchPage() {
-  const { id } = useParams()
+  const { id = '' } = useParams()
   const { data } = useApp()
   const m = data.matches.find((x) => x.id === id)
-  if (!m) return <Navigate to="/" replace />
-  return <Editor key={m.id} m={m} />
+  // Ein gerade angelegtes Spiel kann eine Abfrage später ankommen – erst bei der DB nachsehen
+  const exists = useLiveQuery(async () => {
+    const r = await db.matches.get(id)
+    return !!r && !isDeleted(r)
+  }, [id])
+  if (m) return <Editor key={m.id} m={m} />
+  return exists === false ? <Navigate to="/" replace /> : null
 }
 
 function Editor({ m }: { m: Match }) {

@@ -455,7 +455,7 @@ label.f {
   gap: 8px;
 }
 .cb {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 18px;
   border-radius: 10px;
   border: 0;
@@ -551,7 +551,7 @@ label.f {
 .fchips button,
 .chip {
   flex: none;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 13px;
   border-radius: 20px;
   border: 1.5px solid var(--line);
@@ -568,7 +568,7 @@ label.f {
 .fchips input {
   flex: none;
   width: 150px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 12px;
   border-radius: 20px;
 }
@@ -609,6 +609,9 @@ label.f {
   flex-direction: column;
   align-items: center;
   gap: 3px;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
   border: 0;
   background: none;
   padding: 0;
@@ -679,7 +682,7 @@ label.f {
   margin-right: 4px;
 }
 .bench .chip {
-  min-height: 38px;
+  min-height: 44px;
 }
 .add {
   border-style: dashed !important;
@@ -1054,6 +1057,7 @@ th:first-child {
 }
 
 /* ---------- Neu gegenüber dem Prototyp ---------- */
+/* Touch-Ziele: Chips, Uhr-Knöpfe und Formationsfeld auf 44 px angehoben (Prototyp: 38–42 px) */
 .inst {
   display: flex;
   flex-wrap: wrap;
