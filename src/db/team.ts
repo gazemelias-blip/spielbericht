@@ -9,7 +9,7 @@ import type { TeamData } from './assemble'
 import { db } from './db'
 import type { TeamRow } from './db'
 
-const CURRENT = 'currentTeam'
+export const CURRENT = 'currentTeam'
 
 export async function ensureLocalTeam(): Promise<TeamRow> {
   return db.transaction('rw', db.teams, db.meta, async () => {
@@ -32,6 +32,18 @@ export async function loadTeamData(teamId: string): Promise<TeamData> {
   ])
   return assembleAll(m, p, e, pl)
 }
+
+/** Aktuell gewähltes Team (reagiert auf Teamwechsel). */
+export function useCurrentTeam(): TeamRow | undefined | null {
+  return useLiveQuery(async () => {
+    const cur = await db.meta.get(CURRENT)
+    return (cur && (await db.teams.get(String(cur.value)))) || null
+  }, [])
+}
+
+export const useTeams = () => useLiveQuery(() => db.teams.toArray(), [])
+
+export const setCurrentTeam = (id: string) => db.meta.put({ key: CURRENT, value: id })
 
 export function useTeamData(teamId: string | undefined): TeamData | undefined {
   return useLiveQuery(() => (teamId ? loadTeamData(teamId) : undefined), [teamId])

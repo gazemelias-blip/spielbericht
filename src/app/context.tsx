@@ -2,11 +2,13 @@ import { createContext, useContext } from 'react'
 import type { ReactNode } from 'react'
 import type { TeamData } from '../db/assemble'
 import type { Ctx } from '../db/actions'
+import type { TeamRow } from '../db/db'
 
 export type SheetRender = (close: () => void) => ReactNode
 
 export interface App {
   ctx: Ctx
+  team: TeamRow
   data: TeamData
   toast: (t: string) => void
   openSheet: (render: SheetRender) => void

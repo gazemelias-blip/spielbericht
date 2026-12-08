@@ -1111,3 +1111,10 @@ th:first-child {
   color: #0b0e0c;
   border-color: #fff;
 }
+.links {
+  display: grid;
+  gap: 10px;
+}
+.links .ro {
+  margin: 0;
+}

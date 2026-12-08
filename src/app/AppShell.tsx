@@ -4,15 +4,16 @@ import type { ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { Header } from '../components/Header'
 import { useToast } from '../components/Toast'
-import type { TeamRow } from '../db/db'
-import { ensureLocalTeam, requestPersistence, useTeamData } from '../db/team'
+import { ensureLocalTeam, requestPersistence, useCurrentTeam, useTeamData } from '../db/team'
 import { useOnline } from '../lib/online'
 import { AppContext } from './context'
 import type { App, SheetRender } from './context'
 import { KaderPage } from './pages/KaderPage'
 import { ListPage } from './pages/ListPage'
 import { MatchPage } from './pages/MatchPage'
+import { JoinPage } from './pages/JoinPage'
 import { StatsPage } from './pages/StatsPage'
+import { TeamPage } from './pages/TeamPage'
 import { ConfirmSheet, InfoSheet, SheetHost } from './sheets/Sheet'
 import { UpdateBar } from './UpdateBar'
 
@@ -27,12 +28,17 @@ export default function AppRoot() {
 }
 
 function Shell() {
-  const [team, setTeam] = useState<TeamRow | null>(null)
+  const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
-    ensureLocalTeam().then(setTeam, () => setFailed(true))
+    ensureLocalTeam().then(
+      () => setReady(true),
+      () => setFailed(true),
+    )
     void requestPersistence()
   }, [])
+  const current = useCurrentTeam()
+  const team = ready ? current : null
   const data = useTeamData(team?.id)
   const toast = useToast()
   const [sheet, setSheet] = useState<SheetRender | null>(null)
@@ -55,6 +61,7 @@ function Shell() {
     if (!team || !data) return null
     return {
       ctx: { teamId: team.id, teamName: team.name },
+      team,
       data,
       toast: toast.show,
       openSheet: (r) => setSheet(() => r),
@@ -64,7 +71,17 @@ function Shell() {
     }
   }, [team, data, toast.show, closeSheet])
 
-  const status = failed ? 'Speicher fehlt' : !app ? 'Lädt …' : online ? 'Nur auf diesem Gerät' : 'Offline'
+  const status = failed
+    ? 'Speicher fehlt'
+    : !app
+      ? 'Lädt …'
+      : app.team.role === 'leitung'
+        ? 'Nur lesen'
+        : !online
+          ? 'Offline'
+          : app.team.remote
+            ? 'Online'
+            : 'Nur auf diesem Gerät'
 
   return (
     <>
@@ -84,6 +101,8 @@ function Shell() {
               <Route path="/kader" element={<KaderPage />} />
               <Route path="/statistik" element={<StatsPage />} />
               <Route path="/spiel/:id" element={<MatchPage />} />
+              <Route path="/team" element={<TeamPage />} />
+              <Route path="/beitreten" element={<JoinPage />} />
               <Route path="*" element={<ListPage />} />
             </Routes>
             <SheetHost onClose={closeSheet}>{sheet ? sheet(closeSheet) : null}</SheetHost>

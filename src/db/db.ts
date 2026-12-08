@@ -35,9 +35,15 @@ export interface EventRow extends SyncRow {
   nr: number
 }
 
+export type Role = 'trainer' | 'leitung'
+
 export interface TeamRow {
   id: string
   name: string
+  /** true, sobald das Team auf dem Server angelegt bzw. per Link beigetreten ist */
+  remote?: boolean
+  /** eigene Rolle im Team (nur bei remote) */
+  role?: Role
 }
 
 export type TableName = 'players' | 'matches' | 'periods' | 'events'

@@ -20,7 +20,7 @@ function ResChip({ m, f }: { m: Match; f: FeldId }) {
 }
 
 export function ListPage() {
-  const { ctx, data } = useApp()
+  const { ctx, data, team } = useApp()
   const nav = useNavigate()
   const ms = data.matches
   const n = data.roster.active.length
@@ -46,11 +46,15 @@ export function ListPage() {
           <button type="button" className="btn" onClick={() => nav('/statistik')}>
             Statistik
           </button>
+          <button type="button" className="btn" onClick={() => nav('/team')}>
+            Team
+          </button>
           <button type="button" className="btn pri" onClick={neu}>
             + Neues Spiel
           </button>
         </div>
       </div>
+      {team.role === 'leitung' && <div className="ro">Du hast hier nur Leserechte. Änderungen bleiben auf diesem Gerät.</div>}
       <InstallHint />
       {ms.length ? (
         <ul className="mlist">
