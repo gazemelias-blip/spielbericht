@@ -6,6 +6,7 @@ import { Header } from '../components/Header'
 import { useToast } from '../components/Toast'
 import { ensureLocalTeam, requestPersistence, useCurrentTeam, useTeamData } from '../db/team'
 import { useOnline } from '../lib/online'
+import { syncStatus, useSync } from '../db/syncer'
 import { AppContext } from './context'
 import type { App, SheetRender } from './context'
 import { KaderPage } from './pages/KaderPage'
@@ -71,17 +72,8 @@ function Shell() {
     }
   }, [team, data, toast.show, closeSheet])
 
-  const status = failed
-    ? 'Speicher fehlt'
-    : !app
-      ? 'Lädt …'
-      : app.team.role === 'leitung'
-        ? 'Nur lesen'
-        : !online
-          ? 'Offline'
-          : app.team.remote
-            ? 'Online'
-            : 'Nur auf diesem Gerät'
+  const sync = useSync(team, online)
+  const status = failed ? 'Speicher fehlt' : !app ? 'Lädt …' : syncStatus(app.team, online, sync.phase, sync.pending)
 
   return (
     <>
