@@ -46,7 +46,7 @@ export interface TeamRow {
   role?: Role
 }
 
-export type TableName = 'players' | 'matches' | 'periods' | 'events'
+export type TableName = 'players' | 'matches' | 'periods' | 'events' | 'scouts'
 
 /** Noch nicht gesendete Änderungen, je Zeile zusammengefasst. */
 export interface OutboxRow {
@@ -70,6 +70,7 @@ export class SpielberichtDB extends Dexie {
   matches!: Table<MatchRow, string>
   periods!: Table<PeriodRow, string>
   events!: Table<EventRow, string>
+  scouts!: Table<SyncRow, string>
   outbox!: Table<OutboxRow, string>
   meta!: Table<MetaRow, string>
 
@@ -84,6 +85,8 @@ export class SpielberichtDB extends Dexie {
       outbox: 'key',
       meta: 'key',
     })
+    // v2: Scouting-Berichte
+    this.version(2).stores({ scouts: 'id, team_id' })
   }
 }
 

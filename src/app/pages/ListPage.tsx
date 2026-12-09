@@ -46,6 +46,9 @@ export function ListPage() {
           <button type="button" className="btn" onClick={() => nav('/statistik')}>
             Statistik
           </button>
+          <button type="button" className="btn" onClick={() => nav('/scouting')}>
+            Scouting
+          </button>
           <button type="button" className="btn" onClick={() => nav('/team')}>
             Team
           </button>

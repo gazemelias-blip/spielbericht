@@ -35,7 +35,7 @@ export interface Patch {
 export async function write(patches: Patch[]): Promise<void> {
   if (!patches.length) return
   const v = nextVersion()
-  await db.transaction('rw', [db.players, db.matches, db.periods, db.events, db.outbox], async () => {
+  await db.transaction('rw', [db.players, db.matches, db.periods, db.events, db.scouts, db.outbox], async () => {
     for (const { table, key, fields } of patches) {
       const t = db.table<SyncRow, string>(table)
       const row: SyncRow = (await t.get(key.id)) ?? ({ id: key.id, ...colsOf(key), data: {}, vers: {} } as SyncRow)

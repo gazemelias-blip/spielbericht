@@ -4,6 +4,7 @@
  */
 import { PRE } from '../domain/constants'
 import { perOf, sim } from '../domain/match'
+import type { Kriterium, Scout } from '../domain/scout'
 import type { FeldId, Match, Period, PlayerRef } from '../domain/types'
 import { clamp, mn, today, uid } from '../domain/util'
 import type { Player } from './assemble'
@@ -271,3 +272,36 @@ export const ensurePeriod = (ctx: Ctx, m: Match, at: At) => write([perPatch(ctx,
 export const defaultFormation = (m: Match) => PRE[m.format][0]
 
 export type { Period, SyncRow }
+
+/* ---------- Scouting ---------- */
+
+const scoutKey = (ctx: Ctx, id: string): RowKey => ({ id, team_id: ctx.teamId })
+
+/** Neuer Sichtungsbericht; Veranstaltung, Ort und Altersklasse vom letzten Bericht übernehmen. */
+export async function createScout(ctx: Ctx, last?: Pick<Scout, 'event' | 'datum' | 'ort' | 'ak'>): Promise<string> {
+  const id = uid()
+  const sameDay = last && last.datum === today()
+  await patch('scouts', scoutKey(ctx, id), {
+    created: Date.now(),
+    event: sameDay ? last.event : '',
+    datum: today(),
+    ort: sameDay ? last.ort : '',
+    ak: last?.ak ?? '',
+  })
+  return id
+}
+
+export type ScoutField = 'event' | 'datum' | 'ort' | 'ak' | 'verein' | 'nr' | 'name' | 'gegner' | 'fuss' | 'empf' | 'staerken' | 'schwaechen' | 'notiz'
+
+export const setScout = (ctx: Ctx, id: string, k: ScoutField, v: string) => patch('scouts', scoutKey(ctx, id), { [k]: v })
+
+export const setScoutRating = (ctx: Ctx, id: string, k: Kriterium['k'], v: number) => patch('scouts', scoutKey(ctx, id), { ['r.' + k]: v })
+
+export const setScoutPos = (ctx: Ctx, id: string, pos: string, on: boolean) => patch('scouts', scoutKey(ctx, id), { ['pos.' + pos]: on })
+
+export async function deleteScout(ctx: Ctx, id: string): Promise<void> {
+  const row = await db.scouts.get(id)
+  if (!row || isDeleted(row)) return
+  void ctx
+  await write([tombstone('scouts', row)])
+}

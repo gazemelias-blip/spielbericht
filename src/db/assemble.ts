@@ -5,7 +5,9 @@
 import { norm } from '../domain/match'
 import type { Goal, Label, Match, Period, PlayerRef, Sub } from '../domain/types'
 import { isDeleted } from './db'
-import type { Data, EventRow, MatchRow, PeriodRow, PlayerRow } from './db'
+import type { Data, EventRow, MatchRow, PeriodRow, PlayerRow, SyncRow } from './db'
+import { POSITIONEN } from '../domain/scout'
+import type { EmpfKey, Scout } from '../domain/scout'
 
 /* ---------- Spieler ---------- */
 
@@ -127,12 +129,45 @@ export function assembleMatch(row: MatchRow, periods: PeriodRow[], events: Event
   return norm(m)
 }
 
+/* ---------- Scouting ---------- */
+
+export function assembleScout(row: SyncRow): Scout {
+  const d = row.data
+  const num = (v: unknown) => (Number(v) >= 1 && Number(v) <= 5 ? Math.round(Number(v)) : 0)
+  return {
+    id: row.id,
+    created: Number(d.created) || 0,
+    event: str(d.event),
+    datum: str(d.datum),
+    ort: str(d.ort),
+    ak: str(d.ak),
+    verein: str(d.verein),
+    nr: str(d.nr),
+    name: str(d.name),
+    gegner: str(d.gegner),
+    pos: POSITIONEN.filter((p) => d['pos.' + p]),
+    fuss: str(d.fuss),
+    r: { T: num(d['r.T']), I: num(d['r.I']), P: num(d['r.P']), S: num(d['r.S']) },
+    empf: (['A', 'B', 'C'].includes(str(d.empf)) ? str(d.empf) : '') as EmpfKey,
+    staerken: str(d.staerken),
+    schwaechen: str(d.schwaechen),
+    notiz: str(d.notiz),
+  }
+}
+
 export interface TeamData {
   matches: Match[]
   roster: Roster
+  scouts: Scout[]
 }
 
-export function assembleAll(matchRows: MatchRow[], periodRows: PeriodRow[], eventRows: EventRow[], playerRows: PlayerRow[]): TeamData {
+export function assembleAll(
+  matchRows: MatchRow[],
+  periodRows: PeriodRow[],
+  eventRows: EventRow[],
+  playerRows: PlayerRow[],
+  scoutRows: SyncRow[] = [],
+): TeamData {
   const per = new Map<string, PeriodRow[]>()
   for (const p of periodRows) (per.get(p.match_id) ?? per.set(p.match_id, []).get(p.match_id)!).push(p)
   const ev = new Map<string, EventRow[]>()
@@ -141,5 +176,9 @@ export function assembleAll(matchRows: MatchRow[], periodRows: PeriodRow[], even
     .filter((r) => !isDeleted(r))
     .map((r) => assembleMatch(r, per.get(r.id) ?? [], ev.get(r.id) ?? []))
     .sort((a, b) => (b.datum || '').localeCompare(a.datum || '') || (b.created || 0) - (a.created || 0))
-  return { matches, roster: buildRoster(playerRows) }
+  const scouts = scoutRows
+    .filter((r) => !isDeleted(r))
+    .map(assembleScout)
+    .sort((a, b) => b.datum.localeCompare(a.datum) || b.created - a.created)
+  return { matches, roster: buildRoster(playerRows), scouts }
 }

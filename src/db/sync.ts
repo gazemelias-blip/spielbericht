@@ -40,7 +40,7 @@ export interface Transport {
   pull(table: TableName, teamId: string, since: string | null, afterSeq: number, limit: number): Promise<RemoteRow[]>
 }
 
-export const ORDER: TableName[] = ['players', 'matches', 'periods', 'events']
+export const ORDER: TableName[] = ['players', 'matches', 'periods', 'events', 'scouts']
 const BATCH = 200
 const PAGE = 1000
 const OVERLAP_MS = 60_000

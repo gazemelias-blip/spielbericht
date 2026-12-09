@@ -1118,3 +1118,147 @@ th:first-child {
 .links .ro {
   margin: 0;
 }
+
+/* ---------- Scouting ---------- */
+.small {
+  font-size: 13px;
+  margin-top: 18px;
+}
+.sgroup h2 {
+  font-size: 22px;
+  margin: 18px 0 8px;
+}
+.scard {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  margin-bottom: 12px;
+}
+.scard h2 {
+  font-size: 24px;
+}
+.scard h2 .mut {
+  font-size: 18px;
+  margin-left: 6px;
+}
+.scard .small {
+  margin: 0;
+}
+.sgrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+}
+.lbl {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+  margin-bottom: -6px;
+}
+.crit {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.crit b {
+  display: block;
+  font-size: 16px;
+}
+.crit .mut {
+  font-size: 12.5px;
+}
+.crit .stufe {
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--mut);
+  text-align: center;
+}
+.rate {
+  display: flex;
+  gap: 5px;
+  grid-row: 1/3;
+  grid-column: 2;
+  align-self: start;
+}
+.crit .stufe {
+  grid-row: 3;
+}
+.rate button {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  font-weight: 700;
+  font-size: 17px;
+}
+.rate button.on {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+@media (max-width: 520px) {
+  .crit {
+    grid-template-columns: 1fr;
+  }
+  .rate,
+  .crit .stufe {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .rate button {
+    flex: 1;
+  }
+  .crit .stufe {
+    text-align: left;
+  }
+}
+.emps {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+}
+.emps .emp {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 14px;
+  min-height: 56px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+}
+.emps .emp b {
+  font-size: 17px;
+}
+.emps .emp small {
+  font-size: 12.5px;
+  color: var(--mut);
+}
+.emps .emp.on {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.empA {
+  color: var(--ok);
+}
+.empB {
+  color: light-dark(#a15c00, #ffb648);
+}
+.empC,
+.emp0 {
+  color: var(--mut);
+}
+.mcard .emp {
+  font-size: 13px;
+  font-weight: 700;
+}
+.sact {
+  margin-top: 4px;
+}

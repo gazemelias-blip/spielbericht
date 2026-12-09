@@ -14,6 +14,7 @@ import { ListPage } from './pages/ListPage'
 import { MatchPage } from './pages/MatchPage'
 import { JoinPage } from './pages/JoinPage'
 import { StatsPage } from './pages/StatsPage'
+import { ScoutListPage, ScoutPage } from './pages/ScoutPages'
 import { TeamPage } from './pages/TeamPage'
 import { ConfirmSheet, InfoSheet, SheetHost } from './sheets/Sheet'
 import { UpdateBar } from './UpdateBar'
@@ -77,7 +78,7 @@ function Shell() {
 
   return (
     <>
-      <Header status={status} onBack={loc.pathname === '/' ? undefined : () => nav('/')} />
+      <Header status={status} onBack={loc.pathname === '/' ? undefined : () => nav(loc.pathname.startsWith('/scouting/') ? '/scouting' : '/')} />
       <main className="wrap">
         {failed ? (
           <div className="empty">
@@ -93,6 +94,8 @@ function Shell() {
               <Route path="/kader" element={<KaderPage />} />
               <Route path="/statistik" element={<StatsPage />} />
               <Route path="/spiel/:id" element={<MatchPage />} />
+              <Route path="/scouting" element={<ScoutListPage />} />
+              <Route path="/scouting/:id" element={<ScoutPage />} />
               <Route path="/team" element={<TeamPage />} />
               <Route path="/beitreten" element={<JoinPage />} />
               <Route path="*" element={<ListPage />} />

@@ -24,13 +24,14 @@ export async function ensureLocalTeam(): Promise<TeamRow> {
 }
 
 export async function loadTeamData(teamId: string): Promise<TeamData> {
-  const [m, p, e, pl] = await Promise.all([
+  const [m, p, e, pl, sc] = await Promise.all([
     db.matches.where('team_id').equals(teamId).toArray(),
     db.periods.where('team_id').equals(teamId).toArray(),
     db.events.where('team_id').equals(teamId).toArray(),
     db.players.where('team_id').equals(teamId).toArray(),
+    db.scouts.where('team_id').equals(teamId).toArray(),
   ])
-  return assembleAll(m, p, e, pl)
+  return assembleAll(m, p, e, pl, sc)
 }
 
 /** Aktuell gewähltes Team (reagiert auf Teamwechsel). */
